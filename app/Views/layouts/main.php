@@ -12,10 +12,10 @@
     <link rel="alternate icon" href="<?= base_url('favicon.ico') ?>">
     <meta name="theme-color" content="#06080c">
 
-    <!-- Tipografia editorial condensada + Sans moderna + Mono -->
+    <!-- Tipografia high-tech (Orbitron + Chakra Petch) + Editorial (Antonio) + Sans + Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Aplica tema salvo antes do primeiro paint -->
     <script>
@@ -29,7 +29,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=9">
+    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=10">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="studio-body" data-active-section="hero">
@@ -172,7 +172,7 @@
         </span>
     </button>
 
-    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=5" defer></script>
+    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=6" defer></script>
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>

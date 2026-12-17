@@ -110,9 +110,7 @@
     const progressBar = document.getElementById('scrollProgressBar');
     const siteHeader = document.getElementById('siteHeader');
     const heroSection = document.getElementById('hero');
-    const heroWordLeft = document.getElementById('heroWordLeft');
-    const heroWordRight = document.getElementById('heroWordRight');
-    const heroCharWrap = document.getElementById('heroCharacterWrap');
+    const heroCenterStack = document.getElementById('heroCenterStack');
     const timeline = document.getElementById('scrollTimeline');
     const timelineFill = document.getElementById('timelineFill');
     const editorialBanner = document.getElementById('editorialCutoutBanner');
@@ -211,19 +209,12 @@
             }
         }
 
-        // 3. Split parallax leve no Hero (apenas em desktop >= 768px onde PORT/FOLIO ficam lado a lado)
-        if (!prefersReducedMotion && window.innerWidth >= 768 && heroWordLeft && heroWordRight && heroCharWrap && scrollY <= heroHeight + 80) {
+        // 3. Parallax vertical sutil no bloco central da capa (apenas desktop >= 768px)
+        if (!prefersReducedMotion && window.innerWidth >= 768 && heroCenterStack && scrollY <= heroHeight + 80) {
             const factor = Math.min(1, Math.max(0, scrollY / heroHeight));
-            const spread = factor * 56;
-            const charLift = factor * -24;
-
-            heroWordLeft.style.transform = `translate3d(${-spread.toFixed(1)}px, 0, 0)`;
-            heroWordRight.style.transform = `translate3d(${spread.toFixed(1)}px, 0, 0)`;
-            heroCharWrap.style.transform = `translate3d(0, ${charLift.toFixed(1)}px, 0)`;
-        } else if (heroWordLeft && heroWordRight && heroCharWrap && window.innerWidth < 768) {
-            heroWordLeft.style.transform = '';
-            heroWordRight.style.transform = '';
-            heroCharWrap.style.transform = '';
+            heroCenterStack.style.transform = `translate3d(0, ${(factor * -26).toFixed(1)}px, 0)`;
+        } else if (heroCenterStack && window.innerWidth < 768) {
+            heroCenterStack.style.transform = '';
         }
 
         // 4. Spine da linha do tempo (sem getBoundingClientRect durante scroll!)
