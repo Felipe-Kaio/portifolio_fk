@@ -211,8 +211,8 @@
             }
         }
 
-        // 3. Split parallax leve no Hero (só calcula enquanto Hero está visível)
-        if (!prefersReducedMotion && heroWordLeft && heroWordRight && heroCharWrap && scrollY <= heroHeight + 80) {
+        // 3. Split parallax leve no Hero (apenas em desktop >= 768px onde PORT/FOLIO ficam lado a lado)
+        if (!prefersReducedMotion && window.innerWidth >= 768 && heroWordLeft && heroWordRight && heroCharWrap && scrollY <= heroHeight + 80) {
             const factor = Math.min(1, Math.max(0, scrollY / heroHeight));
             const spread = factor * 56;
             const charLift = factor * -24;
@@ -220,6 +220,10 @@
             heroWordLeft.style.transform = `translate3d(${-spread.toFixed(1)}px, 0, 0)`;
             heroWordRight.style.transform = `translate3d(${spread.toFixed(1)}px, 0, 0)`;
             heroCharWrap.style.transform = `translate3d(0, ${charLift.toFixed(1)}px, 0)`;
+        } else if (heroWordLeft && heroWordRight && heroCharWrap && window.innerWidth < 768) {
+            heroWordLeft.style.transform = '';
+            heroWordRight.style.transform = '';
+            heroCharWrap.style.transform = '';
         }
 
         // 4. Spine da linha do tempo (sem getBoundingClientRect durante scroll!)

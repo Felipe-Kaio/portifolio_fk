@@ -27,7 +27,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=6">
+    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=7">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="studio-body" data-active-section="hero">
@@ -170,7 +170,7 @@
         </span>
     </button>
 
-    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=4" defer></script>
+    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=5" defer></script>
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>
