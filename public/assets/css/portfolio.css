@@ -74,6 +74,8 @@
 html {
     font-size: 16px;
     scroll-padding-top: 76px;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
 }
 
 body.studio-body {
@@ -82,9 +84,21 @@ body.studio-body {
     color: var(--text-main);
     background-color: var(--bg-canvas);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+}
+
+/* Impede overflow horizontal dentro de colunas CSS Grid em telas estreitas (320px+) */
+.about-layout > *,
+.system-slide > *,
+.contact-layout > *,
+.resume-showcase > *,
+.project-detail-grid > *,
+.section-heading--split > *,
+.skills-grid > *,
+.related-grid > * {
+    min-width: 0;
 }
 
 img {
@@ -2600,19 +2614,70 @@ textarea {
 }
 
 /* ==========================================================================
-   Responsividade
+   Responsividade Completa (320px -> Smartphones -> Tablets -> Notebooks -> 4K)
    ========================================================================== */
-@media (max-width: 1120px) {
-    .chapter-rail,
-    .cpu-widget { display: none; }
-    .skills-grid { grid-template-columns: repeat(2, 1fr); }
-    .content-index-grid { grid-template-columns: repeat(3, 1fr); }
-    .chapter-card { border-bottom: 1px solid var(--border); }
+
+/* Ultrawide & Monitores Grandes (>= 1600px) */
+@media (min-width: 1600px) {
+    :root {
+        --container: 1280px;
+    }
+
+    .editorial-cutout-banner {
+        min-height: 520px;
+        max-height: 560px;
+    }
 }
 
+/* Notebooks compactos (13" / 1280px): oculta widgets laterais para nunca sobrepor cards */
+@media (max-width: 1320px) {
+    .chapter-rail,
+    .cpu-widget {
+        display: none;
+    }
+}
+
+/* Tablets grandes e notebooks pequenos (<= 1120px) */
+@media (max-width: 1120px) {
+    .nav-link {
+        padding: 0 0.65rem;
+        font-size: 0.82rem;
+    }
+
+    .hero-word {
+        font-size: clamp(3.8rem, 12vw, 9.5rem);
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-grid .skill-panel:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .content-index-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chapter-card {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-card:nth-child(3n) {
+        border-right: 0;
+    }
+}
+
+/* Tablets retrato e paisagem média (<= 920px) */
 @media (max-width: 920px) {
-    .nav-links { display: none; }
-    .mobile-menu-btn { display: inline-flex; }
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
 
     .section-heading--split,
     .about-layout,
@@ -2626,16 +2691,70 @@ textarea {
         grid-template-columns: 1fr;
     }
 
-    .about-sticky { position: static; }
-    .system-slide--reverse .system-slide__visual { order: 0; }
-    .skills-grid { grid-template-columns: 1fr; }
-    .cv-sheet__contact { align-items: flex-start; }
+    .about-sticky {
+        position: static;
+    }
+
+    /* Em tablets, os 4 contadores ficam elegantes em linha única */
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .system-slide--reverse .system-slide__visual {
+        order: 0;
+    }
+
+    .hero-poster {
+        gap: 1rem;
+    }
+
+    .hero-word {
+        font-size: clamp(3.4rem, 11vw, 6.8rem);
+    }
+
+    .hero-character-wrap {
+        width: clamp(185px, 28vw, 260px);
+    }
+
+    .cv-sheet__contact {
+        align-items: flex-start;
+    }
+
+    .footer-grid {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
+/* Tablets pequenos (<= 740px) */
+@media (max-width: 740px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid .skill-panel:last-child {
+        grid-column: auto;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Smartphones padrão (<= 640px) */
 @media (max-width: 640px) {
     .container,
     .nav-shell {
         width: min(100% - 1.5rem, var(--container));
+    }
+
+    .site-header {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+
+    .site-footer {
+        padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
     }
 
     .nav-shell {
@@ -2644,6 +2763,8 @@ textarea {
 
     .mobile-drawer {
         inset: 61px 0 0 0;
+        overflow-y: auto;
+        padding-bottom: env(safe-area-inset-bottom);
     }
 
     .hero-stage {
@@ -2714,6 +2835,11 @@ textarea {
 
     .chapter-card {
         padding: 1.25rem 0.9rem;
+        border-right: 1px solid var(--border);
+    }
+
+    .chapter-card:nth-child(3n) {
+        border-right: 1px solid var(--border);
     }
 
     .chapter-card:nth-child(2n) {
@@ -2750,6 +2876,17 @@ textarea {
         margin-top: 46px;
     }
 
+    /* Filtros de sistemas fáceis de tocar */
+    .filter-bar {
+        gap: 0.45rem;
+    }
+
+    .filter-pill {
+        min-height: 40px;
+        padding: 0.48rem 0.95rem;
+        font-size: 0.82rem;
+    }
+
     /* Timeline, sistemas, formulário e modal confortáveis ao toque */
     .timeline {
         padding-left: 1.55rem;
@@ -2762,8 +2899,9 @@ textarea {
     .timeline-item__card,
     .skill-panel,
     .contact-form,
-    .resume-showcase {
-        padding: 1.25rem;
+    .resume-showcase,
+    .soft-skills-band {
+        padding: 1.2rem;
     }
 
     .system-slide {
@@ -2771,12 +2909,12 @@ textarea {
     }
 
     .system-metrics {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.4rem;
+        grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+        gap: 0.5rem;
     }
 
     .system-metric strong {
-        font-size: 0.78rem;
+        font-size: 0.8rem;
     }
 
     .code-mockup__bar {
@@ -2809,9 +2947,84 @@ textarea {
         padding: 1.2rem;
     }
 
+    .cv-sheet {
+        padding: 1.35rem;
+    }
+
+    .cv-sheet__header h1 {
+        font-size: 2.15rem;
+    }
+
     .cv-sheet__identity {
         flex-direction: column;
         align-items: flex-start;
+    }
+}
+
+/* Celulares ultra-compactos (320px - 380px: iPhone SE / dobráveis) */
+@media (max-width: 380px) {
+    .container,
+    .nav-shell {
+        width: calc(100% - 1.15rem);
+    }
+
+    .brand-mark {
+        font-size: 1.2rem;
+    }
+
+    .display-title {
+        font-size: 2.25rem;
+    }
+
+    .hero-word {
+        font-size: 3rem;
+    }
+
+    .status-pill {
+        font-size: 0.68rem;
+        padding: 0.3rem 0.65rem;
+    }
+
+    .stats-grid,
+    .content-index-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-card {
+        border-right: 0 !important;
+    }
+
+    .system-slide__actions .btn {
+        width: 100%;
+    }
+}
+
+/* Celulares na horizontal (Landscape baixo <= 500px altura) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-stage {
+        min-height: auto;
+        padding: 78px 0 28px;
+    }
+
+    .hero-character-wrap {
+        width: 170px;
+    }
+
+    .scroll-cue {
+        display: none;
+    }
+}
+
+/* Dispositivos somente toque: evita estado hover "preso" após toque */
+@media (hover: none) {
+    .btn:hover,
+    .skill-panel:hover,
+    .system-slide:hover,
+    .timeline-item__card:hover,
+    .contact-card:hover,
+    .related-card:hover,
+    .resume-showcase:hover .resume-paper-card {
+        transform: none;
     }
 }
 

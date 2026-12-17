@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= esc($pageTitle ?? 'FK developer — Portfólio') ?></title>
     <meta name="description" content="<?= esc($pageDesc ?? 'Portfólio profissional de Felipe Kaio — Desenvolvedor Full-Stack.') ?>">
     <meta property="og:title" content="<?= esc($pageTitle ?? 'FK developer — Portfólio') ?>">
@@ -27,7 +27,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=7">
+    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=8">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="studio-body" data-active-section="hero">
