@@ -117,6 +117,23 @@
     const timelineFill = document.getElementById('timelineFill');
     const editorialBanner = document.getElementById('editorialCutoutBanner');
     const editorialBannerText = document.getElementById('editorialBannerText');
+    const cpuChip3d = document.getElementById('cpuChip3d');
+    const cpuScrollPct = document.getElementById('cpuScrollPct');
+    const cpuWidget = document.getElementById('cpuWidget');
+    let cpuSpinBoost = 0;
+
+    if (cpuWidget) {
+        cpuWidget.addEventListener('click', () => {
+            cpuSpinBoost += 360;
+            onScroll();
+            if (window.scrollY > 120) {
+                window.scrollTo({
+                    top: 0,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                });
+            }
+        });
+    }
 
     let docScrollable = 1;
     let heroHeight = 700;
@@ -170,10 +187,19 @@
         ticking = false;
         const scrollY = window.scrollY || window.pageYOffset;
 
-        // 1. Barra de progresso 100% GPU (scaleX)
+        // 1. Barra de progresso 100% GPU (scaleX) + rotação 3D do processador
+        const progress = Math.min(1, Math.max(0, scrollY / docScrollable));
         if (progressBar) {
-            const progress = Math.min(1, Math.max(0, scrollY / docScrollable));
             progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
+        if (cpuChip3d && !prefersReducedMotion) {
+            const rotY = -28 + progress * 720 + cpuSpinBoost;
+            const rotX = 26 + Math.sin(progress * Math.PI * 4) * 34;
+            const rotZ = progress * 180;
+            cpuChip3d.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg)`;
+        }
+        if (cpuScrollPct) {
+            cpuScrollPct.textContent = String(Math.round(progress * 100)).padStart(2, '0') + '%';
         }
 
         // 2. Estado do header (só toca no DOM quando muda)

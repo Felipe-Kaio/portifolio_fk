@@ -27,7 +27,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=5">
+    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=6">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="studio-body" data-active-section="hero">
@@ -113,7 +113,64 @@
 
     <?= $this->renderSection('modals') ?>
 
-    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=3" defer></script>
+    <!-- Modelo 3D interativo de Processador (rotaciona via GPU conforme o scroll) -->
+    <button
+        type="button"
+        class="cpu-widget no-print"
+        id="cpuWidget"
+        aria-label="Processador 3D interativo — clique para voltar ao topo"
+        title="FK-85 CPU • Role para girar ou clique para voltar ao topo"
+    >
+        <span class="cpu-scene" aria-hidden="true">
+            <span class="cpu-chip" id="cpuChip3d">
+                <!-- Face superior (Die + trilhas PCB) -->
+                <span class="cpu-face cpu-face--top">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Pinos laterais -->
+                        <path d="M14 2V7M22 2V7M30 2V7M38 2V7M46 2V7M50 2V7" stroke="#2563eb" stroke-width="2" stroke-linecap="square"/>
+                        <path d="M14 57V62M22 57V62M30 57V62M38 57V62M46 57V62M50 57V62" stroke="#2563eb" stroke-width="2" stroke-linecap="square"/>
+                        <path d="M2 14H7M2 22H7M2 30H7M2 38H7M2 46H7M2 50H7" stroke="#2563eb" stroke-width="2" stroke-linecap="square"/>
+                        <path d="M57 14H62M57 22H62M57 30H62M57 38H62M57 46H62M57 50H62" stroke="#2563eb" stroke-width="2" stroke-linecap="square"/>
+                        <!-- Substrato interno -->
+                        <rect x="8" y="8" width="48" height="48" rx="3" fill="#0c1017" stroke="#293750" stroke-width="1.5"/>
+                        <!-- Trilhas -->
+                        <path d="M18 18L22 22M46 18L42 22M18 46L22 42M46 46L42 42" stroke="#2563eb" stroke-width="1.4"/>
+                        <!-- Die central de silício -->
+                        <rect x="20" y="20" width="24" height="24" rx="2" fill="#111722" stroke="#2563eb" stroke-width="1.8"/>
+                        <!-- Ícone </> no núcleo -->
+                        <path d="M28 28L24.5 32L28 36M36 28L39.5 32L36 36M33 27L31 37" stroke="#f3f5f8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Marcador de orientação Pino 1 -->
+                        <polygon points="11,11 16,11 11,16" fill="#2563eb"/>
+                    </svg>
+                </span>
+                <!-- Face inferior (Matriz de contatos BGA) -->
+                <span class="cpu-face cpu-face--bottom">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="6" width="52" height="52" rx="3" fill="#090d14" stroke="#2563eb" stroke-width="1.5"/>
+                        <g fill="#3b82f6">
+                            <rect x="13" y="13" width="4" height="4"/><rect x="22" y="13" width="4" height="4"/><rect x="31" y="13" width="4" height="4"/><rect x="40" y="13" width="4" height="4"/><rect x="47" y="13" width="4" height="4"/>
+                            <rect x="13" y="22" width="4" height="4"/><rect x="47" y="22" width="4" height="4"/>
+                            <rect x="13" y="31" width="4" height="4"/><rect x="47" y="31" width="4" height="4"/>
+                            <rect x="13" y="40" width="4" height="4"/><rect x="47" y="40" width="4" height="4"/>
+                            <rect x="13" y="47" width="4" height="4"/><rect x="22" y="47" width="4" height="4"/><rect x="31" y="47" width="4" height="4"/><rect x="40" y="47" width="4" height="4"/><rect x="47" y="47" width="4" height="4"/>
+                        </g>
+                        <rect x="23" y="23" width="18" height="18" rx="1.5" fill="#111722" stroke="#293750" stroke-width="1.2"/>
+                    </svg>
+                </span>
+                <!-- 4 Bordas volumétricas da pastilha PCB -->
+                <span class="cpu-face cpu-face--front"></span>
+                <span class="cpu-face cpu-face--back"></span>
+                <span class="cpu-face cpu-face--left"></span>
+                <span class="cpu-face cpu-face--right"></span>
+            </span>
+        </span>
+        <span class="cpu-widget__readout">
+            <span class="cpu-widget__id">FK-85</span>
+            <span class="cpu-widget__pct" id="cpuScrollPct">00%</span>
+        </span>
+    </button>
+
+    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=4" defer></script>
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>
