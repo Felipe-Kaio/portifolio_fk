@@ -172,7 +172,7 @@
         </span>
     </button>
 
-    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=6" defer></script>
+    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=7" defer></script>
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>

@@ -90,6 +90,9 @@ final class PortfolioTest extends CIUnitTestCase
         $result->assertOK();
         $json = json_decode($result->getJSON(), true);
         $this->assertTrue($json['ok']);
+        $this->assertArrayHasKey('whatsappUrl', $json);
+        $this->assertStringStartsWith('https://wa.me/5585992591642?text=', $json['whatsappUrl']);
+        $this->assertStringContainsString('Recrutador', $json['whatsappUrl']);
 
         $messagesFile = WRITEPATH . 'contacts' . DIRECTORY_SEPARATOR . 'messages.json';
         if (is_file($messagesFile)) {

@@ -484,7 +484,18 @@
 
                 if (res.ok && json.ok) {
                     contactFeedback.className = 'form-feedback is-success';
-                    contactFeedback.textContent = json.message || 'Mensagem enviada com sucesso!';
+                    contactFeedback.textContent = json.message || 'Mensagem pronta para envio no WhatsApp!';
+                    if (json.whatsappUrl) {
+                        const waLink = document.createElement('a');
+                        waLink.href = json.whatsappUrl;
+                        waLink.target = '_blank';
+                        waLink.rel = 'noopener noreferrer';
+                        waLink.textContent = ' Abrir WhatsApp agora ↗';
+                        waLink.style.fontWeight = '700';
+                        waLink.style.textDecoration = 'underline';
+                        contactFeedback.appendChild(waLink);
+                        window.open(json.whatsappUrl, '_blank', 'noopener,noreferrer');
+                    }
                     contactForm.reset();
                 } else {
                     contactFeedback.className = 'form-feedback is-error';

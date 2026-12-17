@@ -87,7 +87,7 @@
                     </div>
 
                     <button type="submit" class="btn btn--primary btn--full" id="contactSubmitBtn">
-                        <span class="btn-label">Enviar Mensagem</span>
+                        <span class="btn-label">Enviar para o WhatsApp</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="22" y1="2" x2="11" y2="13"></line>
                             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>

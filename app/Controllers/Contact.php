@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
+use Config\PortfolioData;
 
 class Contact extends BaseController
 {
@@ -17,7 +18,7 @@ class Contact extends BaseController
             return $this->respondResult(
                 $isAjax,
                 true,
-                'Mensagem recebida com sucesso! Obrigado pelo contato.',
+                'Mensagem recebida com sucesso!',
                 [],
                 200
             );
@@ -71,17 +72,47 @@ class Contact extends BaseController
 
         $this->persistMessage($entry);
 
+        $whatsappUrl = $this->buildWhatsAppUrl($entry);
+
         return $this->respondResult(
             $isAjax,
             true,
-            'Mensagem enviada com sucesso! Responderei o mais breve possível.',
+            'Tudo certo! Redirecionando para o WhatsApp com sua mensagem pronta...',
             [],
-            200
+            200,
+            $whatsappUrl
         );
     }
 
     /**
-     * Salva mensagens em writable/contacts/messages.json (funciona sem banco de dados).
+     * Monta a URL oficial do WhatsApp com os dados validados do formulário.
+     *
+     * @param array<string, string> $entry
+     */
+    private function buildWhatsAppUrl(array $entry): ?string
+    {
+        $portfolio = config(PortfolioData::class);
+        $rawPhone  = (string) ($portfolio->profile['whatsapp'] ?? '');
+        $phone     = preg_replace('/\D+/', '', $rawPhone);
+
+        if ($phone === '') {
+            return null;
+        }
+
+        $text = implode("\n", [
+            'Olá Felipe! Vim pelo seu portfólio (FK developer).',
+            '',
+            '*Nome:* ' . $entry['name'],
+            '*E-mail:* ' . $entry['email'],
+            '*Assunto:* ' . $entry['subject'],
+            '*Mensagem:* ' . $entry['message'],
+        ]);
+
+        return 'https://wa.me/' . $phone . '?text=' . rawurlencode($text);
+    }
+
+    /**
+     * Salva mensagens em writable/contacts/messages.json como histórico local.
      *
      * @param array<string, string> $entry
      */
@@ -119,18 +150,25 @@ class Contact extends BaseController
         bool $ok,
         string $message,
         array $errors,
-        int $statusCode
+        int $statusCode,
+        ?string $whatsappUrl = null
     ): ResponseInterface|RedirectResponse {
         if ($isAjax) {
+            $payload = [
+                'ok'       => $ok,
+                'message'  => $message,
+                'errors'   => $errors,
+                'csrfName' => csrf_token(),
+                'csrfHash' => csrf_hash(),
+            ];
+
+            if ($whatsappUrl !== null) {
+                $payload['whatsappUrl'] = $whatsappUrl;
+            }
+
             return $this->response
                 ->setStatusCode($statusCode)
-                ->setJSON([
-                    'ok'        => $ok,
-                    'message'   => $message,
-                    'errors'    => $errors,
-                    'csrfName'  => csrf_token(),
-                    'csrfHash'  => csrf_hash(),
-                ]);
+                ->setJSON($payload);
         }
 
         if (! $ok) {
@@ -139,6 +177,10 @@ class Contact extends BaseController
                 ->withInput()
                 ->with('contact_errors', $errors)
                 ->with('contact_error_message', $message);
+        }
+
+        if ($whatsappUrl !== null) {
+            return redirect()->to($whatsappUrl);
         }
 
         return redirect()
