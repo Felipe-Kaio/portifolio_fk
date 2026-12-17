@@ -241,6 +241,33 @@ class PortfolioData extends BaseConfig
             'demo'        => '',
             'featured'    => true,
         ],
+        [
+            'slug'        => 'granalab-gestao-financeira',
+            'title'       => 'GranaLab — Organização Financeira & Projeções',
+            'category'    => 'fullstack',
+            'categoryLbl' => 'Full-Stack & FinTech UI',
+            'year'        => '2026',
+            'accent'      => 'green',
+            'image'       => 'assets/img/system-granalab.svg',
+            'gallery'     => [],
+            'summary'     => 'Sistema web completo de organização financeira pessoal em CodeIgniter 4 e MySQL, com Dashboard Bento Grid, Planilha Mensal inline, motor de parcelamentos, simulador futuro e exportação Excel (.xlsx) anual em blocos.',
+            'description' => 'O GranaLab é uma aplicação full-stack desenvolvida em PHP 8.2+ com CodeIgniter 4 e MySQL, projetada com visual Bento Grid de alto contraste (Dark Hero + Light Workspace). Possui controle mensal e anual com comparativo YoY, motor inteligente de parcelamentos com quitação antecipada, simulador de impacto de novas compras nos próximos 12 meses, planilha mensal rápida com edição inline e exportação profissional em Excel (.xlsx) via PhpSpreadsheet com todos os meses do ano organizados em blocos.',
+            'tech'        => ['PHP 8.2+', 'CodeIgniter 4', 'MySQL', 'JavaScript ES6+', 'Chart.js', 'PhpSpreadsheet'],
+            'highlights'  => [
+                'Arquitetura MVC + Services (FinanceiroService e ExcelExportService) com CSRF e AuthFilter',
+                'Dashboard interativo com gráficos dinâmicos (Fluxo de Caixa, Categorias e Projeção 12 meses)',
+                'Planilha Mensal rápida com adição e edição inline de gastos, parcelas e ganhos extras',
+                'Exportação em Excel (.xlsx) com 12 blocos mensais organizados em grade 3×4 para armazenamento',
+            ],
+            'metrics'     => [
+                ['label' => 'Arquitetura', 'value' => 'CI4 + Services'],
+                ['label' => 'Exportação', 'value' => 'XLSX 3×4'],
+                ['label' => 'Gráficos', 'value' => 'Chart.js'],
+            ],
+            'github'      => 'https://github.com/Felipe-Kaio/granalab',
+            'demo'        => '',
+            'featured'    => true,
+        ],
     ];
 
     /**
