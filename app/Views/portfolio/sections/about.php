@@ -9,7 +9,7 @@
                     <div class="profile-dossier__header">
                         <div class="profile-avatar">
                             <img
-                                src="<?= base_url($profile['heroImage']) ?>"
+                                src="<?= base_url($profile['heroImage']) ?>?v=2"
                                 alt="<?= esc($profile['name']) ?>"
                                 loading="lazy"
                             >

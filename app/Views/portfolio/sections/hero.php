@@ -21,7 +21,7 @@
                     <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
                     <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
                     <img
-                        src="<?= base_url($profile['heroImage']) ?>"
+                        src="<?= base_url($profile['heroImage']) ?>?v=2"
                         alt="<?= esc($profile['name']) ?> — Ilustração 3D estilizada de desenvolvedor"
                         class="hero-character-img"
                         width="420"
