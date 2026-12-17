@@ -21,67 +21,81 @@
             <header class="cv-sheet__header">
                 <div>
                     <span class="cv-sheet__eyebrow">CURRICULUM VITAE</span>
-                    <h1><?= esc($profile['name']) ?></h1>
+                    <h1><?= esc($profile['fullName'] ?? $profile['name']) ?></h1>
                     <p class="cv-sheet__role"><?= esc($profile['role']) ?></p>
                 </div>
                 <div class="cv-sheet__contact">
-                    <span><?= esc($profile['email']) ?></span>
                     <span><?= esc($profile['location']) ?></span>
-                    <?php if (! empty($profile['github'])): ?>
-                        <span><?= esc(str_replace(['https://', 'http://'], '', $profile['github'])) ?></span>
+                    <?php if (! empty($profile['phone'])): ?>
+                        <span>Telefone / WhatsApp: <?= esc($profile['phone']) ?></span>
                     <?php endif; ?>
-                    <?php if (! empty($profile['linkedin'])): ?>
-                        <span><?= esc(str_replace(['https://', 'http://'], '', $profile['linkedin'])) ?></span>
+                    <span>Email: <?= esc($profile['email']) ?></span>
+                    <?php if (! empty($profile['github'])): ?>
+                        <span>GitHub: <?= esc($profile['githubHandle'] ?? str_replace(['https://', 'http://'], '', $profile['github'])) ?></span>
                     <?php endif; ?>
                 </div>
             </header>
 
             <section class="cv-section">
-                <h2>Resumo Profissional</h2>
-                <p><?= esc($profile['aboutLead']) ?></p>
-                <?php foreach ($profile['aboutBody'] as $p): ?>
-                    <p><?= esc($p) ?></p>
-                <?php endforeach; ?>
+                <h2>Objetivo</h2>
+                <p><?= esc($profile['objective'] ?? $profile['aboutLead']) ?></p>
+            </section>
+
+            <?php if (! empty($education)): ?>
+                <section class="cv-section">
+                    <h2>Formação Acadêmica</h2>
+                    <div class="cv-list">
+                        <?php foreach ($education as $edu): ?>
+                            <div class="cv-entry">
+                                <div class="cv-entry__top">
+                                    <h3><?= esc($edu['status']) ?> <?= esc($edu['degree']) ?> (<?= esc($edu['level']) ?>) — <span><?= esc($edu['institution']) ?></span></h3>
+                                    <span class="cv-entry__period"><?= esc($edu['period']) ?></span>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+            <?php endif; ?>
+
+            <section class="cv-section">
+                <h2>Habilidades Profissionais &amp; Técnicas</h2>
+                <div class="cv-two-cols">
+                    <div>
+                        <h3 class="cv-col-title">Habilidades Profissionais</h3>
+                        <ul class="cv-bullets">
+                            <?php foreach ($softSkills ?? [] as $soft): ?>
+                                <li><?= esc($soft) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="cv-col-title">Habilidades Técnicas</h3>
+                        <ul class="cv-bullets">
+                            <li>Git &amp; GitHub</li>
+                            <li>PHP &amp; JavaScript (JS)</li>
+                            <li>CodeIgniter 4 (CI4) &amp; Laravel</li>
+                            <li>MySQL &amp; PostgreSQL</li>
+                            <li>Manipulação de LLMs &amp; Agentes de IA</li>
+                            <li>Análise e levantamento de requisitos &amp; QA</li>
+                        </ul>
+                    </div>
+                </div>
             </section>
 
             <section class="cv-section">
-                <h2>Experiência &amp; Formação</h2>
+                <h2>Experiência Profissional &amp; Projetos</h2>
                 <div class="cv-list">
                     <?php foreach ($timeline as $item): ?>
+                        <?php if (in_array($item['type'], ['Graduação', 'Formação Técnica'], true)) { continue; } ?>
                         <div class="cv-entry">
                             <div class="cv-entry__top">
                                 <h3><?= esc($item['title']) ?> — <span><?= esc($item['org']) ?></span></h3>
                                 <span class="cv-entry__period"><?= esc($item['period']) ?></span>
                             </div>
                             <p><?= esc($item['description']) ?></p>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </section>
-
-            <section class="cv-section">
-                <h2>Competências Técnicas</h2>
-                <div class="cv-skills-grid">
-                    <?php foreach ($skillGroups as $group): ?>
-                        <div class="cv-skill-group">
-                            <h3><?= esc($group['title']) ?></h3>
-                            <p><?= esc(implode(' • ', array_column($group['items'], 'name'))) ?></p>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </section>
-
-            <section class="cv-section">
-                <h2>Principais Sistemas Desenvolvidos</h2>
-                <div class="cv-list">
-                    <?php foreach ($projects as $project): ?>
-                        <div class="cv-entry">
-                            <div class="cv-entry__top">
-                                <h3><?= esc($project['title']) ?></h3>
-                                <span class="cv-entry__period"><?= esc($project['year']) ?></span>
-                            </div>
-                            <p><?= esc($project['summary']) ?></p>
-                            <small>Stack: <?= esc(implode(', ', $project['tech'])) ?></small>
+                            <?php if (! empty($item['tags'])): ?>
+                                <small>Tecnologias / Foco: <?= esc(implode(', ', $item['tags'])) ?></small>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </div>

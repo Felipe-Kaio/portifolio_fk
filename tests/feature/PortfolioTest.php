@@ -13,25 +13,27 @@ final class PortfolioTest extends CIUnitTestCase
 {
     use FeatureTestTrait;
 
-    public function testHomePageLoadsWithAllSections(): void
+    public function testHomePageLoadsWithRealProfileAndNoLinkedIn(): void
     {
         $result = $this->get('/');
 
         $result->assertOK();
         $result->assertSee('Felipe Kaio');
-        $result->assertSee('INTRODUCTION');
-        $result->assertSee('SKILLS');
-        $result->assertSee('PRINCIPAIS SISTEMAS');
+        $result->assertSee('São Gonçalo do Amarante');
+        $result->assertSee('Projeto Salida');
+        $result->assertSee('SIGO');
         $result->assertSee('MEU CURRÍCULO');
+        $result->assertDontSee('linkedin.com');
+        $result->assertDontSee('LinkedIn');
     }
 
     public function testProjectDetailPageLoads(): void
     {
-        $result = $this->get('projeto/sistema-gestao-financeira');
+        $result = $this->get('projeto/projeto-salida');
 
         $result->assertOK();
-        $result->assertSee('FinFlow');
-        $result->assertSee('Visão Geral');
+        $result->assertSee('Projeto Salida');
+        $result->assertSee('EEEP Walter Ramos de Araújo');
     }
 
     public function testUnknownProjectReturns404(): void
@@ -40,13 +42,17 @@ final class PortfolioTest extends CIUnitTestCase
         $this->get('projeto/slug-que-nao-existe');
     }
 
-    public function testResumePageLoads(): void
+    public function testResumePageLoadsWithRealCvData(): void
     {
         $result = $this->get('curriculo');
 
         $result->assertOK();
-        $result->assertSee('CURRICULUM VITAE');
-        $result->assertSee('Felipe Kaio');
+        $result->assertSee('Felipe Kaio Barros Forte');
+        $result->assertSee('Engenharia de Software');
+        $result->assertSee('UniAteneu');
+        $result->assertSee('EEEP Walter Ramos de Araújo');
+        $result->assertSee('(85) 99259-1642');
+        $result->assertDontSee('LinkedIn');
     }
 
     public function testContactEndpointValidatesInvalidPayload(): void
@@ -85,7 +91,6 @@ final class PortfolioTest extends CIUnitTestCase
         $json = json_decode($result->getJSON(), true);
         $this->assertTrue($json['ok']);
 
-        // Limpa arquivo temporário gerado pelo teste
         $messagesFile = WRITEPATH . 'contacts' . DIRECTORY_SEPARATOR . 'messages.json';
         if (is_file($messagesFile)) {
             @unlink($messagesFile);

@@ -32,18 +32,30 @@
                                 <span class="meta-block__label">CONTATO</span>
                                 <a href="mailto:<?= esc($profile['email']) ?>"><?= esc($profile['email']) ?></a>
                             </div>
+                            <?php if (! empty($profile['phone'])): ?>
+                                <div class="meta-item">
+                                    <span class="meta-block__label">TELEFONE / WHATSAPP</span>
+                                    <a href="https://wa.me/<?= esc($profile['whatsapp']) ?>" target="_blank" rel="noopener noreferrer"><?= esc($profile['phone']) ?></a>
+                                </div>
+                            <?php endif; ?>
                             <div class="meta-item">
                                 <span class="meta-block__label">LOCALIZAÇÃO</span>
-                                <span><?= esc($profile['location']) ?> • Remoto</span>
+                                <span><?= esc($profile['location']) ?></span>
                             </div>
+                            <?php if (! empty($education)): ?>
+                                <div class="meta-item">
+                                    <span class="meta-block__label">FORMAÇÃO</span>
+                                    <span><?= esc($education[0]['degree']) ?> — <?= esc($education[0]['institution']) ?> (<?= esc($education[0]['period']) ?>)</span>
+                                </div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="meta-socials">
                             <?php if (! empty($profile['github'])): ?>
                                 <a href="<?= esc($profile['github']) ?>" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
                             <?php endif; ?>
-                            <?php if (! empty($profile['linkedin'])): ?>
-                                <a href="<?= esc($profile['linkedin']) ?>" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+                            <?php if (! empty($profile['whatsapp'])): ?>
+                                <a href="https://wa.me/<?= esc($profile['whatsapp']) ?>" target="_blank" rel="noopener noreferrer" class="social-pill">WhatsApp</a>
                             <?php endif; ?>
                             <a href="<?= site_url('curriculo') ?>" class="social-pill social-pill--accent">Currículo PDF</a>
                         </div>

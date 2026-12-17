@@ -20,24 +20,16 @@
                     <?php if (! empty($profile['github'])): ?>
                         <a href="<?= esc($profile['github']) ?>" target="_blank" rel="noopener noreferrer" class="contact-card" data-spotlight>
                             <span class="mono-label">GITHUB</span>
-                            <strong>github.com/felipe-kaio</strong>
+                            <strong><?= esc($profile['githubHandle'] ?? 'github.com/Felipe-Kaio') ?></strong>
                             <span class="contact-card__hint">Código-fonte e repositórios &nearr;</span>
-                        </a>
-                    <?php endif; ?>
-
-                    <?php if (! empty($profile['linkedin'])): ?>
-                        <a href="<?= esc($profile['linkedin']) ?>" target="_blank" rel="noopener noreferrer" class="contact-card" data-spotlight>
-                            <span class="mono-label">LINKEDIN</span>
-                            <strong>Felipe Kaio</strong>
-                            <span class="contact-card__hint">Perfil profissional &amp; networking &nearr;</span>
                         </a>
                     <?php endif; ?>
 
                     <?php if (! empty($profile['whatsapp'])): ?>
                         <a href="https://wa.me/<?= esc($profile['whatsapp']) ?>" target="_blank" rel="noopener noreferrer" class="contact-card" data-spotlight>
-                            <span class="mono-label">WHATSAPP</span>
-                            <strong>Conversa rápida</strong>
-                            <span class="contact-card__hint">Iniciar atendimento &nearr;</span>
+                            <span class="mono-label">TELEFONE / WHATSAPP</span>
+                            <strong><?= esc($profile['phone'] ?? '(85) 99259-1642') ?></strong>
+                            <span class="contact-card__hint">Conversa direta no WhatsApp &nearr;</span>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -120,9 +112,9 @@
                 </p>
 
                 <ul class="resume-checklist">
-                    <li>Resumo executivo &amp; foco em PHP 8.5, CodeIgniter 4 e Full-Stack</li>
-                    <li>Histórico de projetos, stack técnica e competências</li>
-                    <li>Formato limpo, otimizado para recrutadores e impressão em PDF</li>
+                    <li>Engenharia de Software (UniAteneu) &amp; Técnico em Informática (EEEP Walter Ramos de Araújo)</li>
+                    <li>Experiência real na Prefeitura de São Gonçalo do Amarante (Full-Stack &amp; QA no SIGO) e Projeto Salida</li>
+                    <li>Stack em PHP (CI4 &amp; Laravel), JS, MySQL, PostgreSQL, Git/GitHub e Agentes de IA — pronto para PDF</li>
                 </ul>
 
                 <div class="resume-showcase__actions">
@@ -150,26 +142,27 @@
                     <div class="resume-paper-card__top">
                         <div>
                             <span class="resume-paper-card__tag">CURRICULUM VITAE</span>
-                            <h3><?= esc($profile['name']) ?></h3>
-                            <p><?= esc($profile['role']) ?></p>
+                            <h3><?= esc($profile['fullName'] ?? $profile['name']) ?></h3>
+                            <p><?= esc($profile['role']) ?> • <?= esc($profile['location']) ?></p>
                         </div>
                         <span class="resume-paper-card__badge">PDF</span>
                     </div>
 
                     <div class="resume-paper-card__section">
-                        <span>RESUMO</span>
-                        <p><?= esc($profile['aboutLead']) ?></p>
+                        <span>OBJETIVO</span>
+                        <p><?= esc($profile['objective'] ?? $profile['aboutLead']) ?></p>
                     </div>
 
                     <div class="resume-paper-card__section">
                         <span>STACK PRINCIPAL</span>
                         <div class="resume-paper-card__chips">
-                            <span>PHP 8.5</span>
+                            <span>PHP</span>
                             <span>CodeIgniter 4</span>
-                            <span>MySQL</span>
+                            <span>Laravel</span>
                             <span>JavaScript</span>
-                            <span>CSS3</span>
-                            <span>Git</span>
+                            <span>MySQL</span>
+                            <span>PostgreSQL</span>
+                            <span>LLMs &amp; IA</span>
                         </div>
                     </div>
 

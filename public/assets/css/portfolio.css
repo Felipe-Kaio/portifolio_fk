@@ -1264,6 +1264,40 @@ textarea {
     color: var(--text-muted);
 }
 
+/* Soft Skills Band (Habilidades Profissionais) */
+.soft-skills-band {
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.7rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.soft-skills-band__head h3 {
+    margin: 0.2rem 0 0;
+    font-size: 1.12rem;
+}
+
+.soft-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.soft-skill-item {
+    padding: 0.48rem 0.9rem;
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
 /* Marquee Sólido de Tecnologias (zero mask-image pesado) */
 .tech-marquee {
     margin-top: 3.2rem;
@@ -2184,6 +2218,34 @@ textarea {
     gap: 1rem;
 }
 
+.cv-two-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.cv-col-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1d4ed8;
+}
+
+.cv-bullets {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    font-size: 0.92rem;
+    color: #1f2937;
+}
+
+.cv-bullets li::marker {
+    color: #2563eb;
+}
+
 .cv-skill-group h3 { margin: 0 0 0.25rem; font-size: 0.92rem; color: #1d4ed8; }
 
 /* ==========================================================================
@@ -2262,7 +2324,8 @@ textarea {
     .resume-showcase,
     .project-detail-grid,
     .related-grid,
-    .cv-skills-grid {
+    .cv-skills-grid,
+    .cv-two-cols {
         grid-template-columns: 1fr;
     }
 

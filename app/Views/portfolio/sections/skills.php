@@ -7,7 +7,7 @@
                 <h2 class="display-title">SKILLS &amp; STACK</h2>
             </div>
             <p class="section-subtitle">
-                Combinação de engenharia back-end sólida com PHP 8.5 / CodeIgniter 4 e interfaces modernas rápidas, responsivas e orientadas a detalhes.
+                Base full-stack com PHP (CodeIgniter 4 e Laravel), JavaScript, MySQL e PostgreSQL, combinada com QA, análise de requisitos e desenvolvimento com agentes de IA.
             </p>
         </div>
 
@@ -61,6 +61,20 @@
                 </article>
             <?php endforeach; ?>
         </div>
+
+        <?php if (! empty($softSkills)): ?>
+            <div class="soft-skills-band reveal">
+                <div class="soft-skills-band__head">
+                    <span class="mono-label">02.4 // HABILIDADES PROFISSIONAIS</span>
+                    <h3>Competências Comportamentais &amp; Fluxo de Trabalho</h3>
+                </div>
+                <div class="soft-skills-list">
+                    <?php foreach ($softSkills as $soft): ?>
+                        <span class="soft-skill-item"><?= esc($soft) ?></span>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
 
     <!-- Faixa contínua de tecnologias -->

@@ -27,7 +27,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=2">
+    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=3">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="studio-body" data-active-section="hero">
@@ -108,8 +108,8 @@
                 <?php if (! empty($profile['github'])): ?>
                     <a href="<?= esc($profile['github']) ?>" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <?php endif; ?>
-                <?php if (! empty($profile['linkedin'])): ?>
-                    <a href="<?= esc($profile['linkedin']) ?>" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <?php if (! empty($profile['whatsapp'])): ?>
+                    <a href="https://wa.me/<?= esc($profile['whatsapp']) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 <?php endif; ?>
                 <a href="mailto:<?= esc($profile['email']) ?>">E-mail</a>
                 <a href="<?= site_url('curriculo') ?>">Currículo</a>

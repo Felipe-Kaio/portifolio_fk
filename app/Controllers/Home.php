@@ -20,17 +20,19 @@ class Home extends BaseController
         $categories = [
             'all'       => 'Todos',
             'fullstack' => 'Full-Stack',
-            'backend'   => 'Back-End / API',
-            'frontend'  => 'Front-End',
+            'backend'   => 'QA & Back-End',
+            'frontend'  => 'Front-End & CI4',
         ];
 
         return view('portfolio/home', [
             'pageTitle'    => $this->portfolio->profile['name'] . ' — ' . $this->portfolio->profile['role'],
             'pageDesc'     => $this->portfolio->profile['subheadline'],
             'profile'      => $this->portfolio->profile,
+            'education'    => $this->portfolio->education,
             'stats'        => $this->portfolio->stats,
             'timeline'     => $this->portfolio->timeline,
             'skillGroups'  => $this->portfolio->skillGroups,
+            'softSkills'   => $this->portfolio->softSkills,
             'marqueeTechs' => $this->portfolio->marqueeTechs,
             'projects'     => $this->portfolio->projects,
             'categories'   => $categories,
@@ -69,11 +71,13 @@ class Home extends BaseController
         }
 
         return view('portfolio/resume', [
-            'pageTitle'   => 'Currículo — ' . $this->portfolio->profile['name'],
-            'pageDesc'    => 'Currículo profissional de ' . $this->portfolio->profile['name'],
+            'pageTitle'   => 'Currículo — ' . $this->portfolio->profile['fullName'],
+            'pageDesc'    => 'Currículo profissional de ' . $this->portfolio->profile['fullName'],
             'profile'     => $this->portfolio->profile,
+            'education'   => $this->portfolio->education,
             'timeline'    => $this->portfolio->timeline,
             'skillGroups' => $this->portfolio->skillGroups,
+            'softSkills'  => $this->portfolio->softSkills,
             'projects'    => $this->portfolio->projects,
         ]);
     }
