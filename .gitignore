@@ -69,6 +69,9 @@ $RECYCLE.BIN/
 /writable/debugbar/*
 !/writable/debugbar/index.html
 
+/writable/contacts/*
+!/writable/contacts/index.html
+
 php_errors.log
 
 #-------------------------
