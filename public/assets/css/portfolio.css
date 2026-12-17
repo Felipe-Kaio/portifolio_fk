@@ -782,8 +782,7 @@ textarea {
    TELA 02: ÍNDICE EDITORIAL "CONTENT 01 02 03 04 05" (Grid Arquitetônico)
    ========================================================================== */
 .content-index-band {
-    padding: 3.5rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 3.5rem 0 2.5rem;
     background-color: var(--bg-surface);
 }
 
@@ -888,8 +887,119 @@ textarea {
 }
 
 /* ==========================================================================
-   TELA 03: INTRODUCTION — SOBRE MIM & TRAJETÓRIA
+   TELA 03: INTRODUCTION — FAIXA EDITORIAL CUTOUT + SOBRE MIM & TRAJETÓRIA
    ========================================================================== */
+.section-about {
+    padding-top: 0;
+}
+
+/* Faixa editorial com bordas rasgadas vetoriais, fundo preto absoluto,
+   tipografia gigante atrás e recorte real com contorno azul cobalto à frente */
+.editorial-cutout-banner {
+    position: relative;
+    width: 100%;
+    min-height: clamp(340px, 46vw, 520px);
+    background-color: #030407;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: clamp(3.5rem, 6vw, 5rem);
+    isolation: isolate;
+}
+
+.torn-edge {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: clamp(34px, 4.8vw, 62px);
+    display: block;
+    pointer-events: none;
+}
+
+.torn-edge--top {
+    top: -1px;
+    z-index: 2;
+}
+
+.torn-edge--top path {
+    fill: var(--bg-surface);
+}
+
+.torn-edge--bottom {
+    bottom: -1px;
+    z-index: 5;
+}
+
+.torn-edge--bottom path {
+    fill: var(--bg-canvas);
+}
+
+.editorial-cutout-banner__meta {
+    position: absolute;
+    top: clamp(46px, 6vw, 76px);
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    pointer-events: none;
+}
+
+.editorial-cutout-banner__meta .mono-label {
+    color: #7c8ea6;
+}
+
+.editorial-cutout-banner__type {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.editorial-cutout-banner__word {
+    font-family: var(--font-display);
+    font-size: clamp(4.6rem, 13.5vw, 13rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #f3f5f8;
+    transform: rotate(-2.5deg);
+    user-select: none;
+    will-change: transform;
+}
+
+.editorial-cutout-banner__subject {
+    position: relative;
+    z-index: 4;
+    width: clamp(270px, 36vw, 470px);
+    margin-top: clamp(34px, 4.5vw, 56px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+.editorial-cutout-banner__subject img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Aproxima a base do blazer da borda rasgada inferior para encaixe editorial */
+    transform: translateY(10px);
+}
+
+.about-content-wrap {
+    position: relative;
+}
+
 .about-layout {
     display: grid;
     grid-template-columns: 0.88fr 1.12fr;

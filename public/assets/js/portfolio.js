@@ -115,12 +115,17 @@
     const heroCharWrap = document.getElementById('heroCharacterWrap');
     const timeline = document.getElementById('scrollTimeline');
     const timelineFill = document.getElementById('timelineFill');
+    const editorialBanner = document.getElementById('editorialCutoutBanner');
+    const editorialBannerText = document.getElementById('editorialBannerText');
 
     let docScrollable = 1;
     let heroHeight = 700;
     let timelineTop = 0;
     let timelineHeight = 1;
     let timelineInView = false;
+    let bannerTop = 0;
+    let bannerHeight = 400;
+    let bannerInView = false;
     let headerScrolled = false;
     let ticking = false;
 
@@ -134,6 +139,11 @@
             timelineTop = rect.top + window.scrollY;
             timelineHeight = Math.max(1, rect.height);
         }
+        if (editorialBanner) {
+            const rect = editorialBanner.getBoundingClientRect();
+            bannerTop = rect.top + window.scrollY;
+            bannerHeight = Math.max(240, rect.height);
+        }
     }
 
     if ('IntersectionObserver' in window && timeline) {
@@ -144,6 +154,16 @@
             { rootMargin: '150px 0px 150px 0px' }
         );
         tlObs.observe(timeline);
+    }
+
+    if ('IntersectionObserver' in window && editorialBanner) {
+        const banObs = new IntersectionObserver(
+            (entries) => {
+                bannerInView = entries[0]?.isIntersecting ?? false;
+            },
+            { rootMargin: '120px 0px 120px 0px' }
+        );
+        banObs.observe(editorialBanner);
     }
 
     function updateOnScroll() {
@@ -181,6 +201,13 @@
             const anchorY = scrollY + window.innerHeight * 0.68;
             const ratio = Math.min(1, Math.max(0, (anchorY - timelineTop) / timelineHeight));
             timelineFill.style.transform = `scaleY(${ratio.toFixed(4)})`;
+        }
+
+        // 5. Deslocamento horizontal leve na tipografia atrás do recorte editorial
+        if (!prefersReducedMotion && editorialBannerText && bannerInView) {
+            const centerOffset = (scrollY + window.innerHeight * 0.5 - (bannerTop + bannerHeight * 0.5)) / window.innerHeight;
+            const shiftX = Math.max(-1, Math.min(1, centerOffset)) * -48;
+            editorialBannerText.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0) rotate(-2.5deg)`;
         }
     }
 
