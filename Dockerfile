@@ -1,28 +1,22 @@
 FROM php:8.5-apache
 
-# Dependências de sistema exigidas pelas extensões do CodeIgniter 4
+# Dependências de sistema para extensões do CodeIgniter 4 (OPcache já é nativo no núcleo do PHP 8.5)
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
         unzip \
         libicu-dev \
         libzip-dev \
         libpq-dev \
-        libpng-dev \
-        libjpeg62-turbo-dev \
-        libfreetype6-dev \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j"$(nproc)" \
         intl \
         pdo_mysql \
         mysqli \
         pdo_pgsql \
         zip \
-        gd \
-        opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
-# Configuração PHP de produção + OPcache
+# Configuração PHP 8.5 de produção + OPcache (nativo no PHP 8.5)
 RUN { \
         echo "expose_php=Off"; \
         echo "display_errors=Off"; \
