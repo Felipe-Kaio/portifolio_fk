@@ -66,7 +66,7 @@
                                 loading="lazy"
                             >
                         <?php else: ?>
-                            <!-- Mockup interativo em código para o próprio portfólio FK.dev -->
+                            <!-- Mockup interativo em código para o próprio portfólio FK developer -->
                             <div class="code-mockup" aria-hidden="true">
                                 <div class="code-mockup__bar">
                                     <span></span><span></span><span></span>

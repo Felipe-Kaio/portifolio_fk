@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FK.dev — Swiss Architectural Dark Design System
+   FK developer — Swiss Architectural Dark Design System
    Paleta sólida: Preto Profundo + Azul Cobalto + Branco (ZERO gradientes,
    ZERO translucidez/glassmorphism, ZERO blur pesado -> 60-120fps reais)
    ========================================================================== */
@@ -2475,8 +2475,7 @@ textarea {
 }
 
 @media (max-width: 920px) {
-    .nav-links,
-    .nav-cv-btn { display: none; }
+    .nav-links { display: none; }
     .mobile-menu-btn { display: inline-flex; }
 
     .section-heading--split,

@@ -18,7 +18,7 @@ class PortfolioData extends BaseConfig
     public array $profile = [
         'name'          => 'Felipe Kaio',
         'fullName'      => 'Felipe Kaio Barros Forte',
-        'brand'         => 'FK.dev',
+        'brand'         => 'FK developer',
         'initials'      => 'FK',
         'role'          => 'Desenvolvedor Full-Stack',
         'headline'      => 'Sistemas web modernos, gestão inteligente e engenharia de software na prática.',
@@ -289,7 +289,7 @@ class PortfolioData extends BaseConfig
         ],
         [
             'slug'        => 'portifolio-fk-codeigniter',
-            'title'       => 'FK.dev — Portfólio Arquitetônico em CodeIgniter 4',
+            'title'       => 'FK developer — Portfólio Arquitetônico em CodeIgniter 4',
             'category'    => 'frontend',
             'categoryLbl' => 'Front-End & CI4',
             'year'        => '2026',
