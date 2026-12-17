@@ -22,7 +22,7 @@
                 <div class="cv-sheet__identity">
                     <?php if (! empty($profile['realPhoto'])): ?>
                         <img
-                            src="<?= base_url($profile['realPhoto']) ?>?v=2"
+                            src="<?= base_url($profile['realPhoto']) ?>?v=3"
                             alt="Foto de <?= esc($profile['fullName'] ?? $profile['name']) ?>"
                             class="cv-sheet__avatar"
                             width="84"

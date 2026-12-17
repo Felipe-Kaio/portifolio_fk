@@ -22,7 +22,7 @@
         <!-- Foto real séria recortada com contorno angular azul cobalto (sem caixa quadrada) -->
         <div class="editorial-cutout-banner__subject">
             <img
-                src="<?= base_url($profile['cutoutPhoto'] ?? $profile['realPhoto']) ?>?v=1"
+                src="<?= base_url($profile['cutoutPhoto'] ?? $profile['realPhoto']) ?>?v=2"
                 alt="Retrato editorial de <?= esc($profile['fullName'] ?? $profile['name']) ?>"
                 width="860"
                 height="860"
