@@ -19,7 +19,7 @@
     }
 
     /* ======================================================================
-       2. Menu Mobile
+       2. Menu Mobile + Navegação Suave por Âncora
        ====================================================================== */
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
@@ -45,114 +45,187 @@
         });
     }
 
+    // Navegação suave controlada por clique (evita conflito com scroll listeners)
+    document.querySelectorAll('a[href^="#"], a[href*="/#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href') || '';
+            const hashIdx = href.indexOf('#');
+            if (hashIdx === -1) return;
+
+            const targetId = href.slice(hashIdx + 1);
+            if (!targetId) return;
+
+            const targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+
+            e.preventDefault();
+            closeMobileMenu();
+            targetEl.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                block: 'start',
+            });
+            if (history.pushState) {
+                history.pushState(null, '', '#' + targetId);
+            }
+        });
+    });
+
     /* ======================================================================
-       3. Motor de Scroll em 60fps (Barra de progresso, Hero Split Parallax,
-          Spine da Linha do Tempo e Iluminação por Capítulo)
+       3. Rastreamento de Seção Ativa via IntersectionObserver (ZERO reflow)
+       ====================================================================== */
+    const sections = Array.from(document.querySelectorAll('section[data-section]'));
+    const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
+    const chapterDots = Array.from(document.querySelectorAll('[data-chapter]'));
+
+    function setActiveSection(id) {
+        if (!id || document.body.getAttribute('data-active-section') === id) return;
+        document.body.setAttribute('data-active-section', id);
+
+        navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('data-nav-target') === id);
+        });
+        chapterDots.forEach((dot) => {
+            dot.classList.toggle('is-active', dot.getAttribute('data-chapter') === id);
+        });
+    }
+
+    if ('IntersectionObserver' in window && sections.length > 0) {
+        const secObs = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        const secId = entry.target.getAttribute('data-section');
+                        if (secId) setActiveSection(secId);
+                    }
+                }
+            },
+            { rootMargin: '-38% 0px -52% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => secObs.observe(sec));
+    }
+
+    /* ======================================================================
+       4. Motor de Scroll Ultra-Leve (100% GPU transforms, zero layout thrash)
        ====================================================================== */
     const progressBar = document.getElementById('scrollProgressBar');
     const siteHeader = document.getElementById('siteHeader');
+    const heroSection = document.getElementById('hero');
     const heroWordLeft = document.getElementById('heroWordLeft');
     const heroWordRight = document.getElementById('heroWordRight');
     const heroCharWrap = document.getElementById('heroCharacterWrap');
     const timeline = document.getElementById('scrollTimeline');
     const timelineFill = document.getElementById('timelineFill');
-    const sections = Array.from(document.querySelectorAll('[data-section]'));
-    const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
-    const chapterDots = Array.from(document.querySelectorAll('[data-chapter]'));
 
+    let docScrollable = 1;
+    let heroHeight = 700;
+    let timelineTop = 0;
+    let timelineHeight = 1;
+    let timelineInView = false;
+    let headerScrolled = false;
     let ticking = false;
+
+    function measureGeometry() {
+        docScrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (heroSection) {
+            heroHeight = Math.max(480, heroSection.offsetHeight);
+        }
+        if (timeline) {
+            const rect = timeline.getBoundingClientRect();
+            timelineTop = rect.top + window.scrollY;
+            timelineHeight = Math.max(1, rect.height);
+        }
+    }
+
+    if ('IntersectionObserver' in window && timeline) {
+        const tlObs = new IntersectionObserver(
+            (entries) => {
+                timelineInView = entries[0]?.isIntersecting ?? false;
+            },
+            { rootMargin: '150px 0px 150px 0px' }
+        );
+        tlObs.observe(timeline);
+    }
 
     function updateOnScroll() {
         ticking = false;
         const scrollY = window.scrollY || window.pageYOffset;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
 
-        // Barra de progresso no topo
+        // 1. Barra de progresso 100% GPU (scaleX)
         if (progressBar) {
-            progressBar.style.width = (progress * 100).toFixed(2) + '%';
+            const progress = Math.min(1, Math.max(0, scrollY / docScrollable));
+            progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
         }
 
-        // Compactação da navbar flutuante
+        // 2. Estado do header (só toca no DOM quando muda)
         if (siteHeader) {
-            siteHeader.classList.toggle('is-scrolled', scrollY > 40);
+            const nextScrolled = scrollY > 24;
+            if (nextScrolled !== headerScrolled) {
+                headerScrolled = nextScrolled;
+                siteHeader.classList.toggle('is-scrolled', nextScrolled);
+            }
         }
 
-        // Coreografia Split Parallax do Hero ("PORT [Personagem] FOLIO")
-        if (!prefersReducedMotion && heroWordLeft && heroWordRight && heroCharWrap) {
-            const heroFactor = Math.min(1, scrollY / Math.max(window.innerHeight * 0.85, 500));
-            const spread = heroFactor * 95;
-            const charLift = heroFactor * -36;
-            const charScale = 1 + heroFactor * 0.05;
-            const textOpacity = Math.max(0.22, 1 - heroFactor * 0.72);
+        // 3. Split parallax leve no Hero (só calcula enquanto Hero está visível)
+        if (!prefersReducedMotion && heroWordLeft && heroWordRight && heroCharWrap && scrollY <= heroHeight + 80) {
+            const factor = Math.min(1, Math.max(0, scrollY / heroHeight));
+            const spread = factor * 56;
+            const charLift = factor * -24;
 
-            heroWordLeft.style.transform = `translate3d(${-spread}px, ${heroFactor * 24}px, 0)`;
-            heroWordRight.style.transform = `translate3d(${spread}px, ${heroFactor * 24}px, 0)`;
-            heroWordLeft.style.opacity = String(textOpacity);
-            heroWordRight.style.opacity = String(textOpacity);
-            heroCharWrap.style.transform = `translate3d(0, ${charLift}px, 0) scale(${charScale.toFixed(4)})`;
+            heroWordLeft.style.transform = `translate3d(${-spread.toFixed(1)}px, 0, 0)`;
+            heroWordRight.style.transform = `translate3d(${spread.toFixed(1)}px, 0, 0)`;
+            heroCharWrap.style.transform = `translate3d(0, ${charLift.toFixed(1)}px, 0)`;
         }
 
-        // Linha do tempo desenhando proporcionalmente ao scroll
-        if (timeline && timelineFill) {
-            const rect = timeline.getBoundingClientRect();
-            const viewportAnchor = window.innerHeight * 0.68;
-            const ratio = Math.min(1, Math.max(0, (viewportAnchor - rect.top) / Math.max(rect.height, 1)));
+        // 4. Spine da linha do tempo (sem getBoundingClientRect durante scroll!)
+        if (timelineFill && (timelineInView || scrollY + window.innerHeight >= timelineTop)) {
+            const anchorY = scrollY + window.innerHeight * 0.68;
+            const ratio = Math.min(1, Math.max(0, (anchorY - timelineTop) / timelineHeight));
             timelineFill.style.transform = `scaleY(${ratio.toFixed(4)})`;
-        }
-
-        // Capítulo ativo -> altera iluminação ambiente + navbar + trilho lateral
-        if (sections.length > 0) {
-            let activeId = 'hero';
-            const pivot = window.innerHeight * 0.42;
-
-            for (const sec of sections) {
-                const rect = sec.getBoundingClientRect();
-                if (rect.top <= pivot && rect.bottom >= pivot * 0.4) {
-                    activeId = sec.getAttribute('data-section') || activeId;
-                }
-            }
-
-            if (document.body.getAttribute('data-active-section') !== activeId) {
-                document.body.setAttribute('data-active-section', activeId);
-
-                navLinks.forEach((link) => {
-                    link.classList.toggle('is-active', link.getAttribute('data-nav-target') === activeId);
-                });
-
-                chapterDots.forEach((dot) => {
-                    dot.classList.toggle('is-active', dot.getAttribute('data-chapter') === activeId);
-                });
-            }
         }
     }
 
-    function requestScrollTick() {
+    function onScroll() {
         if (!ticking) {
             ticking = true;
             window.requestAnimationFrame(updateOnScroll);
         }
     }
 
-    window.addEventListener('scroll', requestScrollTick, { passive: true });
-    window.addEventListener('resize', requestScrollTick, { passive: true });
+    measureGeometry();
     updateOnScroll();
 
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+        measureGeometry();
+        onScroll();
+    }, { passive: true });
+    window.addEventListener('load', () => {
+        measureGeometry();
+        updateOnScroll();
+    });
+
     /* ======================================================================
-       4. Scroll Reveal + Contadores Numéricos Animados
+       5. Scroll Reveal + Barras de Habilidade (GPU scaleX) + Contadores
        ====================================================================== */
+    // Converte --level: 92% em --level-num: 92 para animação GPU scaleX
+    document.querySelectorAll('.skill-bar__fill').forEach((bar) => {
+        const raw = bar.style.getPropertyValue('--level') || '85%';
+        const num = parseFloat(raw) || 85;
+        bar.style.setProperty('--level-num', String(num));
+    });
+
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && !prefersReducedMotion) {
         const revealObs = new IntersectionObserver(
             (entries, obs) => {
-                entries.forEach((entry) => {
+                for (const entry of entries) {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
                         obs.unobserve(entry.target);
                     }
-                });
+                }
             },
-            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+            { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
         );
         revealEls.forEach((el) => revealObs.observe(el));
     } else {
@@ -167,15 +240,13 @@
                 el.textContent = String(target);
                 return;
             }
-            const duration = 1100;
+            const duration = 900;
             const start = performance.now();
             const step = (now) => {
                 const t = Math.min(1, (now - start) / duration);
                 const eased = 1 - Math.pow(1 - t, 3);
                 el.textContent = String(Math.round(target * eased));
-                if (t < 1) {
-                    requestAnimationFrame(step);
-                }
+                if (t < 1) requestAnimationFrame(step);
             };
             requestAnimationFrame(step);
         };
@@ -183,32 +254,19 @@
         if ('IntersectionObserver' in window) {
             const counterObs = new IntersectionObserver(
                 (entries, obs) => {
-                    entries.forEach((entry) => {
+                    for (const entry of entries) {
                         if (entry.isIntersecting) {
                             animateCounter(entry.target);
                             obs.unobserve(entry.target);
                         }
-                    });
+                    }
                 },
-                { threshold: 0.4 }
+                { threshold: 0.35 }
             );
             counterEls.forEach((el) => counterObs.observe(el));
         } else {
             counterEls.forEach(animateCounter);
         }
-    }
-
-    /* ======================================================================
-       5. Efeito Spotlight nos Cards com Mouse
-       ====================================================================== */
-    if (!prefersReducedMotion) {
-        document.querySelectorAll('[data-spotlight]').forEach((card) => {
-            card.addEventListener('pointermove', (e) => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-            });
-        });
     }
 
     /* ======================================================================
@@ -230,10 +288,12 @@
                 const cat = slide.getAttribute('data-category');
                 const show = selected === 'all' || cat === selected;
                 slide.classList.toggle('is-hidden', !show);
-                if (show) {
-                    slide.classList.add('is-visible');
-                }
+                if (show) slide.classList.add('is-visible');
             });
+
+            // Recalcula altura total do documento após filtrar
+            measureGeometry();
+            onScroll();
         });
     });
 
@@ -345,7 +405,6 @@
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            // Limpa erros anteriores
             contactForm.querySelectorAll('.field-error').forEach((el) => {
                 el.textContent = '';
             });
@@ -370,7 +429,6 @@
 
                 const json = await res.json();
 
-                // Atualiza o token CSRF para permitir novos envios sem recarregar
                 if (json.csrfName && json.csrfHash) {
                     const csrfInput = contactForm.querySelector(`input[name="${json.csrfName}"]`);
                     if (csrfInput) csrfInput.value = json.csrfHash;

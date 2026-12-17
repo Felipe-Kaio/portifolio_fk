@@ -15,15 +15,25 @@
             <div class="hero-word hero-word--left" id="heroWordLeft" aria-hidden="true">PORT</div>
 
             <div class="hero-character-wrap" id="heroCharacterWrap">
-                <div class="hero-character-glow" aria-hidden="true"></div>
-                <img
-                    src="<?= base_url($profile['heroImage']) ?>"
-                    alt="<?= esc($profile['name']) ?> — Ilustração 3D estilizada de desenvolvedor"
-                    class="hero-character-img"
-                    width="540"
-                    height="680"
-                    loading="eager"
-                >
+                <div class="hero-character-frame">
+                    <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+                    <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+                    <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+                    <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+                    <img
+                        src="<?= base_url($profile['heroImage']) ?>"
+                        alt="<?= esc($profile['name']) ?> — Ilustração 3D estilizada de desenvolvedor"
+                        class="hero-character-img"
+                        width="420"
+                        height="560"
+                        decoding="async"
+                        loading="eager"
+                    >
+                    <div class="hero-character-tag" aria-hidden="true">
+                        <span>FIG. 01</span>
+                        <span><?= esc(strtoupper($profile['brand'])) ?></span>
+                    </div>
+                </div>
             </div>
 
             <div class="hero-word hero-word--right" id="heroWordRight" aria-hidden="true">FOLIO</div>

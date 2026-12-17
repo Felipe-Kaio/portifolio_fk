@@ -27,25 +27,17 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=2">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="studio-body" data-active-section="hero">
 
-    <!-- Barra de progresso de leitura no topo -->
+    <!-- Barra de progresso de leitura (GPU transform: scaleX, zero reflow) -->
     <div class="scroll-progress-track" aria-hidden="true">
         <div class="scroll-progress-bar" id="scrollProgressBar"></div>
     </div>
 
-    <!-- Iluminação volumétrica de estúdio que reage ao scroll -->
-    <div class="studio-atmosphere" aria-hidden="true">
-        <div class="studio-beam studio-beam--primary"></div>
-        <div class="studio-beam studio-beam--secondary"></div>
-        <div class="studio-vignette"></div>
-        <div class="studio-grain"></div>
-    </div>
-
-    <!-- Navbar flutuante que se adapta ao scroll -->
+    <!-- Header arquitetônico sólido (sem translucidez / sem blur pesado) -->
     <header class="site-header" id="siteHeader">
         <div class="nav-shell">
             <a href="<?= site_url('/') ?>" class="brand-mark" aria-label="Início <?= esc($profile['brand']) ?>">
@@ -130,7 +122,7 @@
 
     <?= $this->renderSection('modals') ?>
 
-    <script src="<?= base_url('assets/js/portfolio.js') ?>" defer></script>
+    <script src="<?= base_url('assets/js/portfolio.js') ?>?v=2" defer></script>
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>
