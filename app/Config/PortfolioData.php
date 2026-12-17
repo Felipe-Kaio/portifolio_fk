@@ -248,7 +248,7 @@ class PortfolioData extends BaseConfig
             'categoryLbl' => 'Full-Stack & FinTech UI',
             'year'        => '2026',
             'accent'      => 'green',
-            'image'       => 'assets/img/system-granalab.svg',
+            'image'       => 'assets/img/system-granalab.jpg',
             'gallery'     => [],
             'summary'     => 'Sistema web completo de organização financeira pessoal em CodeIgniter 4 e MySQL, com Dashboard Bento Grid, Planilha Mensal inline, motor de parcelamentos, simulador futuro e exportação Excel (.xlsx) anual em blocos.',
             'description' => 'O GranaLab é uma aplicação full-stack desenvolvida em PHP 8.2+ com CodeIgniter 4 e MySQL, projetada com visual Bento Grid de alto contraste (Dark Hero + Light Workspace). Possui controle mensal e anual com comparativo YoY, motor inteligente de parcelamentos com quitação antecipada, simulador de impacto de novas compras nos próximos 12 meses, planilha mensal rápida com edição inline e exportação profissional em Excel (.xlsx) via PhpSpreadsheet com todos os meses do ano organizados em blocos.',
