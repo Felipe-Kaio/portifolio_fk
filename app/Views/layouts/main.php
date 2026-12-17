@@ -8,7 +8,9 @@
     <meta property="og:title" content="<?= esc($pageTitle ?? 'FK developer — Portfólio') ?>">
     <meta property="og:description" content="<?= esc($pageDesc ?? '') ?>">
     <meta property="og:type" content="website">
-    <link rel="icon" href="<?= base_url('favicon.ico') ?>">
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('favicon.svg') ?>?v=1">
+    <link rel="alternate icon" href="<?= base_url('favicon.ico') ?>">
+    <meta name="theme-color" content="#06080c">
 
     <!-- Tipografia editorial condensada + Sans moderna + Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
