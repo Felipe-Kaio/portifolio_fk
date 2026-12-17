@@ -64,49 +64,9 @@
             </div>
         </div>
 
-        <a href="#indice" class="scroll-cue" aria-label="Rolar para o índice do portfólio">
+        <a href="#sobre" class="scroll-cue" aria-label="Rolar para a seção Sobre mim">
             <span class="scroll-cue__mouse"><span></span></span>
             <span class="mono-label">SCROLL</span>
         </a>
-    </div>
-</section>
-
-<!-- TELA 02: ÍNDICE EDITORIAL "CONTENT 01 02 03 04 05" -->
-<section class="content-index-band" id="indice" data-section="hero">
-    <div class="container">
-        <div class="content-index-card reveal">
-            <div class="content-index-card__head">
-                <span class="mono-label">NAVEGAÇÃO POR CAPÍTULOS</span>
-                <h2 class="display-title display-title--sm">CONTENT</h2>
-            </div>
-
-            <div class="content-index-grid">
-                <a href="#sobre" class="chapter-card" data-spotlight>
-                    <span class="chapter-card__num">01</span>
-                    <span class="chapter-card__title">SOBRE MIM</span>
-                    <span class="chapter-card__sub">Introdução &amp; trajetória</span>
-                </a>
-                <a href="#habilidades" class="chapter-card" data-spotlight>
-                    <span class="chapter-card__num">02</span>
-                    <span class="chapter-card__title">HABILIDADES</span>
-                    <span class="chapter-card__sub">Stack &amp; especialidades</span>
-                </a>
-                <a href="#sistemas" class="chapter-card" data-spotlight>
-                    <span class="chapter-card__num">03</span>
-                    <span class="chapter-card__title">SISTEMAS</span>
-                    <span class="chapter-card__sub">Projetos em destaque</span>
-                </a>
-                <a href="#contato" class="chapter-card" data-spotlight>
-                    <span class="chapter-card__num">04</span>
-                    <span class="chapter-card__title">CONTATO</span>
-                    <span class="chapter-card__sub">Redes &amp; mensagem direta</span>
-                </a>
-                <a href="#curriculo" class="chapter-card" data-spotlight>
-                    <span class="chapter-card__num">05</span>
-                    <span class="chapter-card__title">CURRÍCULO</span>
-                    <span class="chapter-card__sub">Prévia &amp; download PDF</span>
-                </a>
-            </div>
-        </div>
     </div>
 </section>

@@ -29,7 +29,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=8">
+    <link rel="stylesheet" href="<?= base_url('assets/css/portfolio.css') ?>?v=9">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="studio-body" data-active-section="hero">
