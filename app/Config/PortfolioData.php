@@ -32,6 +32,7 @@ class PortfolioData extends BaseConfig
         'github'        => 'https://github.com/Felipe-Kaio',
         'githubHandle'  => 'github.com/Felipe-Kaio',
         'heroImage'     => 'assets/img/hero-character.jpg',
+        'realPhoto'     => 'assets/img/felipe-real.jpg',
         'cvPdfPath'     => 'assets/cv/Felipe-Kaio-Curriculo.pdf', // Opcional: salve um PDF pronto aqui para download direto
         'objective'     => 'Estudante de Engenharia de Software com formação técnica em Informática e experiência prática em sistemas corporativos e públicos. Busco aplicar conhecimentos de engenharia, análise de requisitos, QA e desenvolvimento full-stack para entregar soluções reais de alto impacto.',
         'aboutLead'     => 'Técnico em Informática, estudante de Engenharia de Software e Desenvolvedor Full-Stack focado em sistemas de gestão, qualidade de software e inovação com IA.',

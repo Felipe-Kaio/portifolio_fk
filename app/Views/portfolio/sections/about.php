@@ -5,18 +5,25 @@
 
             <!-- Coluna esquerda fixa (Sticky Storytelling) inspirada no slide INTRODUCTION -->
             <aside class="about-sticky reveal">
-                <div class="profile-dossier" data-spotlight>
-                    <div class="profile-dossier__header">
-                        <div class="profile-avatar">
-                            <img
-                                src="<?= base_url($profile['heroImage']) ?>?v=2"
-                                alt="<?= esc($profile['name']) ?>"
-                                loading="lazy"
-                            >
+                <div class="profile-dossier">
+                    <div class="profile-portrait">
+                        <img
+                            src="<?= base_url($profile['realPhoto'] ?? $profile['heroImage']) ?>"
+                            alt="Foto real de <?= esc($profile['fullName'] ?? $profile['name']) ?>"
+                            width="720"
+                            height="828"
+                            decoding="async"
+                            loading="lazy"
+                        >
+                        <div class="profile-portrait__bar">
+                            <span>01 // QUEM SOU EU</span>
+                            <span><?= esc(strtoupper($profile['location'])) ?></span>
                         </div>
+                    </div>
+
+                    <div class="profile-dossier__header">
                         <div class="profile-dossier__id">
-                            <span class="mono-label">01 // PERFIL</span>
-                            <h3><?= esc($profile['name']) ?></h3>
+                            <h3><?= esc($profile['fullName'] ?? $profile['name']) ?></h3>
                             <p><?= esc($profile['role']) ?></p>
                         </div>
                     </div>

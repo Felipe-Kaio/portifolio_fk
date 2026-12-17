@@ -19,10 +19,21 @@
 
         <article class="cv-sheet">
             <header class="cv-sheet__header">
-                <div>
-                    <span class="cv-sheet__eyebrow">CURRICULUM VITAE</span>
-                    <h1><?= esc($profile['fullName'] ?? $profile['name']) ?></h1>
-                    <p class="cv-sheet__role"><?= esc($profile['role']) ?></p>
+                <div class="cv-sheet__identity">
+                    <?php if (! empty($profile['realPhoto'])): ?>
+                        <img
+                            src="<?= base_url($profile['realPhoto']) ?>"
+                            alt="Foto de <?= esc($profile['fullName'] ?? $profile['name']) ?>"
+                            class="cv-sheet__avatar"
+                            width="84"
+                            height="84"
+                        >
+                    <?php endif; ?>
+                    <div>
+                        <span class="cv-sheet__eyebrow">CURRICULUM VITAE</span>
+                        <h1><?= esc($profile['fullName'] ?? $profile['name']) ?></h1>
+                        <p class="cv-sheet__role"><?= esc($profile['role']) ?></p>
+                    </div>
                 </div>
                 <div class="cv-sheet__contact">
                     <span><?= esc($profile['location']) ?></span>
