@@ -20,7 +20,7 @@ final class PortfolioTest extends CIUnitTestCase
         $result->assertOK();
         $result->assertSee('Felipe Kaio');
         $result->assertSee('São Gonçalo do Amarante');
-        $result->assertSee('Projeto Salida');
+        $result->assertSee('Usetrechos');
         $result->assertSee('SIGO');
         $result->assertSee('MEU CURRÍCULO');
         $result->assertDontSee('linkedin.com');
@@ -29,11 +29,11 @@ final class PortfolioTest extends CIUnitTestCase
 
     public function testProjectDetailPageLoads(): void
     {
-        $result = $this->get('projeto/projeto-salida');
+        $result = $this->get('projeto/usetrechos-ecommerce-editorial');
 
         $result->assertOK();
-        $result->assertSee('Projeto Salida');
-        $result->assertSee('EEEP Walter Ramos de Araújo');
+        $result->assertSee('Usetrechos');
+        $result->assertSee('CodeIgniter 4');
     }
 
     public function testUnknownProjectReturns404(): void

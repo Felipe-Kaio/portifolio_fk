@@ -39,6 +39,20 @@
             </div>
         <?php endif; ?>
 
+        <?php if (! empty($project['gallery'])): ?>
+            <div class="project-detail-gallery reveal">
+                <?php foreach ($project['gallery'] as $photo): ?>
+                    <figure class="project-detail-gallery__item">
+                        <img
+                            src="<?= base_url($photo['src']) ?>"
+                            alt="<?= esc($photo['alt']) ?>"
+                            loading="lazy"
+                        >
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
         <div class="project-detail-grid">
             <div class="project-detail-main reveal">
                 <h2>Visão Geral &amp; Arquitetura</h2>
